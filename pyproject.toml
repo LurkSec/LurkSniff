@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "network-monitor"
+version = "0.1.0"
+description = "Passive network traffic monitor for educational packet analysis"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+authors = [{ name = "LurkSec" }]
+dependencies = [
+    "scapy>=2.5.0,<3",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0,<9",
+]
+
+[project.scripts]
+network-monitor = "network_monitor.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["network_monitor*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
